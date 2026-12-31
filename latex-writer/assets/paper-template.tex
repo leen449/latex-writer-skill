@@ -1,0 +1,45 @@
+% Paste into Overleaf as main.tex. Compiler: pdfLaTeX.
+% The bibliography is written from inside this file, so nothing else is needed.
+\begin{filecontents*}[overwrite]{refs.bib}
+@book{knuth1984texbook,
+  author    = {Knuth, Donald E.},
+  title     = {The {\TeX}book},
+  publisher = {Addison-Wesley},
+  year      = {1984}
+}
+\end{filecontents*}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{siunitx,booktabs,graphicx,caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+
+\title{Title}
+\author{Author}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+One paragraph: problem, approach, main result, meaning.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Text with a citation \citep{knuth1984texbook}.
+
+\section{Method}
+\begin{equation}\label{eq:main}
+  y = ax + b
+\end{equation}
+\Cref{eq:main} is an example.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

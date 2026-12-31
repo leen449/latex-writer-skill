@@ -1,0 +1,78 @@
+% One-page CV. Compiles with pdfLaTeX, here or on Overleaf.
+\documentclass[10pt]{article}
+% >>> layout (rewritten by fit.py; edit text below, not this block)
+\newcommand{\cvpaper}{a4paper}
+\newcommand{\cvmargin}{20.00mm}
+\newcommand{\cvfont}{11.50}
+\newcommand{\cvlead}{14.61}
+\newcommand{\cvsecgap}{13.00pt}
+\newcommand{\cvjobgap}{7.00pt}
+\newcommand{\cvitemgap}{3.00pt}
+% <<< layout
+\usepackage[\cvpaper,margin=\cvmargin]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{charter}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding=T1}   % keeps "fi"/"ff" as plain letters for ATS parsers
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage{xcolor,titlesec,enumitem}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{1F3A5F}
+
+\AtBeginDocument{\fontsize{\cvfont}{\cvlead}\selectfont}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\raggedbottom\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+\titleformat{\section}{\bfseries\color{accent}}{}{0pt}{\MakeUppercase}[{\vspace{-0.55\baselineskip}\rule{\linewidth}{0.5pt}}]
+\titlespacing*{\section}{0pt}{\cvsecgap}{1pt}
+\setlist[itemize]{leftmargin=1.1em,label=\textbullet,topsep=1pt,partopsep=0pt,parsep=0pt,itemsep=\cvitemgap}
+
+% \cvheader{Name}{Title}{contact line}
+\newcommand{\cvheader}[3]{\begin{center}
+  {\fontsize{20}{23}\selectfont\bfseries\color{accent}#1\par}\vspace{1pt}
+  {\bfseries #2\par}\vspace{1pt}{#3\par}\end{center}\vspace{-0.6\baselineskip}}
+% \job{Role}{Employer, place}{Dates}   (also used for education and projects)
+\newcommand{\job}[3]{\par\addvspace{\cvjobgap}\textbf{#1}, #2\hfill\mbox{#3}\par\nobreak}
+% \skill{Group}{items}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par}
+
+\begin{document}
+\cvheader{Lina Example}{Operations Manager}{Sample City \,|\, +000 555 0100 \,|\, \href{mailto:lina@example.com}{lina@example.com}}
+\section{Profile}
+Operations manager with nine years in warehousing, delivery and procurement. Runs two sites with 64 staff and a record of cutting processing time, errors and carrier costs.
+\section{Experience}
+\job{Operations Manager}{Northwind Logistics}{Mar 2021 -- Present}
+\begin{itemize}
+\item Manage daily operations of two warehouses with 64 staff
+\item Cut average order processing time from 26 to 15 hours by redesigning picking routes
+\item Reduced picking errors from 3.1\% to 0.9\% by introducing barcode scanning at both sites
+\item Saved \$180,000 per year by negotiating new contracts with four delivery carriers
+\item Coached six shift supervisors, two of whom were promoted to site lead
+\item Help finance prepare the \$2.4 million annual budget
+\item Report monthly to senior management on costs, delays and stock levels
+\item Ensure health and safety rules are followed in both warehouses
+\end{itemize}
+\job{Assistant Operations Manager}{Contoso Retail}{Jun 2018 -- Feb 2021}
+\begin{itemize}
+\item Improved stock accuracy from 91\% to 98\% across 8,500 products
+\item Led the move to a new warehouse management system for 40 users, two weeks ahead of plan
+\item Organised the annual stock count with a team of 25
+\item Coordinated suppliers on delivery dates and quality problems
+\end{itemize}
+\job{Logistics Coordinator}{Fabrikam Foods}{Aug 2016 -- May 2018}
+\begin{itemize}
+\item Planned daily routes for 18 refrigerated vans
+\item Cut fuel costs by 12\% by combining low-volume routes
+\item Checked delivery documents and invoices, and kept vehicle maintenance and licence records
+\end{itemize}
+\job{Customer Service Intern}{Tailspin Travel}{Jan 2016 -- Jul 2016}
+\section{Education and certificates}
+\job{BSc Industrial Engineering}{Sample University, GPA 3.6 / 4.0}{2012 -- 2016}
+Final project: warehouse layout optimisation
+\job{Lean Six Sigma Green Belt}{certificate}{2019}
+\section{Skills}
+\skill{Systems}{SAP and Oracle warehouse management}
+\skill{Analysis}{Excel (pivot tables, Power Query), Power BI}
+\skill{Languages}{Spanish (native), English (fluent), French (basic)}
+\end{document}

@@ -1,0 +1,80 @@
+\begin{filecontents*}[overwrite]{refs.bib}
+@article{vaswani2017attention,
+  author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
+  title = {Attention Is All You Need},
+  journal = {arXiv preprint arXiv:1706.03762},
+  year = {2017}
+}
+\end{filecontents*}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{siunitx,booktabs,graphicx,caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+
+\title{Scaled Dot-Product Attention: A Short Note}
+\author{Sample document}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This sample shows what the skill produces: equations, a diagram, a table and a citation, all in one file that can be pasted into Overleaf.
+\end{abstract}
+
+\section{Definition}
+The Transformer of \citet{vaswani2017attention} compares queries $Q$ with keys $K$ and uses the result to weight the values $V$:
+\begin{equation}\label{eq:att}
+  \operatorname{Attention}(Q,K,V) = \operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V ,
+\end{equation}
+where $d_k$ is the dimension of the keys.
+
+\section{Why divide by \texorpdfstring{$\sqrt{d_k}$}{sqrt(dk)}?}
+Let the entries of $q$ and $k$ be independent with mean $0$ and variance $1$. Then
+\begin{align}
+  \mathbb{E}[q \cdot k] &= \sum_{i=1}^{d_k} \mathbb{E}[q_i]\,\mathbb{E}[k_i] = 0, \\
+  \operatorname{Var}(q \cdot k) &= \sum_{i=1}^{d_k} \operatorname{Var}(q_i k_i) = d_k. \label{eq:var}
+\end{align}
+By \cref{eq:var}, dividing by $\sqrt{d_k}$ brings the variance back to $1$. \Cref{fig:flow} shows the steps and \cref{tab:var} gives examples.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=11mm, >=stealth,
+      box/.style={draw, rounded corners, minimum height=8mm, inner xsep=3mm, fill=blue!6}]
+    \node (qk) {$Q,\,K$};
+    \node[box, right=of qk] (dot) {Multiply};
+    \node[box, right=of dot] (scale) {Scale};
+    \node[box, right=of scale] (soft) {Softmax};
+    \node[box, right=of soft] (mul) {Multiply};
+    \node[right=of mul] (out) {Output};
+    \node[below=8mm of mul] (v) {$V$};
+    \draw[->] (qk) -- (dot); \draw[->] (dot) -- (scale); \draw[->] (scale) -- (soft);
+    \draw[->] (soft) -- (mul); \draw[->] (mul) -- (out); \draw[->] (v) -- (mul);
+  \end{tikzpicture}
+  \caption{Steps in \cref{eq:att}.}\label{fig:flow}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \caption{Standard deviation of $q \cdot k$ before and after scaling.}\label{tab:var}
+  \begin{tabular}{S[table-format=3.0] S[table-format=2.0] S[table-format=1.0]}
+    \toprule
+    {$d_k$} & {Before} & {After} \\
+    \midrule
+    16 & 4 & 1 \\
+    64 & 8 & 1 \\
+    256 & 16 & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

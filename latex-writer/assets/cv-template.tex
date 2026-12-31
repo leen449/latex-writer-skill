@@ -1,0 +1,58 @@
+% One-page CV. Compiles with pdfLaTeX, here or on Overleaf.
+\documentclass[10pt]{article}
+% >>> layout (rewritten by fit.py; edit text below, not this block)
+\newcommand{\cvpaper}{a4paper}
+\newcommand{\cvmargin}{16mm}
+\newcommand{\cvfont}{10.5}
+\newcommand{\cvlead}{13}
+\newcommand{\cvsecgap}{8pt}
+\newcommand{\cvjobgap}{4pt}
+\newcommand{\cvitemgap}{1.5pt}
+% <<< layout
+\usepackage[\cvpaper,margin=\cvmargin]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{charter}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding=T1}   % keeps "fi"/"ff" as plain letters for ATS parsers
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage{xcolor,titlesec,enumitem}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{1F3A5F}
+
+\AtBeginDocument{\fontsize{\cvfont}{\cvlead}\selectfont}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\raggedbottom\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+\titleformat{\section}{\bfseries\color{accent}}{}{0pt}{\MakeUppercase}[{\vspace{-0.55\baselineskip}\rule{\linewidth}{0.5pt}}]
+\titlespacing*{\section}{0pt}{\cvsecgap}{1pt}
+\setlist[itemize]{leftmargin=1.1em,label=\textbullet,topsep=1pt,partopsep=0pt,parsep=0pt,itemsep=\cvitemgap}
+
+% \cvheader{Name}{Title}{contact line}
+\newcommand{\cvheader}[3]{\begin{center}
+  {\fontsize{20}{23}\selectfont\bfseries\color{accent}#1\par}\vspace{1pt}
+  {\bfseries #2\par}\vspace{1pt}{#3\par}\end{center}\vspace{-0.6\baselineskip}}
+% \job{Role}{Employer, place}{Dates}   (also used for education and projects)
+\newcommand{\job}[3]{\par\addvspace{\cvjobgap}\textbf{#1}, #2\hfill\mbox{#3}\par\nobreak}
+% \skill{Group}{items}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par}
+
+\begin{document}
+\cvheader{Full Name}{Target job title}{City, Country \,|\, +000 000 0000 \,|\, \href{mailto:name@example.com}{name@example.com}}
+
+\section{Profile}
+Two or three lines.
+
+\section{Experience}
+\job{Role}{Employer, City}{Jan 2022 -- Present}
+\begin{itemize}
+  \item Verb, what was done, result.
+\end{itemize}
+
+\section{Education}
+\job{Degree}{University, City}{2018}
+
+\section{Skills}
+\skill{Tools}{one, two, three}
+
+\end{document}
